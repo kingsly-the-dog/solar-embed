@@ -42,7 +42,7 @@ html,body{margin:0!important;padding:0!important;background:transparent!importan
 #slw .slw-card h3{font-family:var(--fh,inherit);font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.25;margin:0;color:#111}
 #slw .slw-for{font-size:13px;font-weight:700;color:color-mix(in srgb,var(--accent) 70%,#000);margin:0}
 #slw .slw-card p{font-size:15px;line-height:1.5;color:#4B5563;margin:0}
-#slw .slw-meta{display:flex;gap:14px;font-size:13px;color:#6B7280;font-weight:600;margin-top:2px}
+#slw .slw-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#6B7280;font-weight:600;margin-top:2px}
 #slw .slw-go{margin:16px 22px 0;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;font-weight:700;font-size:16px;border-radius:12px;padding:14px 18px;transition:filter .2s}
 #slw .slw-card:hover .slw-go{filter:brightness(1.15)}
 @media(max-width:760px){
@@ -55,6 +55,10 @@ html,body{margin:0!important;padding:0!important;background:transparent!importan
  #slw .slw-for{margin-top:2px}
  #slw .slw-go{margin:0;flex:none;padding:10px 14px;font-size:14px;white-space:nowrap}
  #slw .slw-head h2{font-size:26px}
+}
+@media(max-width:480px){
+ #slw .slw-card{flex-direction:column;align-items:stretch;gap:10px}
+ #slw .slw-go{width:100%;box-sizing:border-box;padding:12px 14px;font-size:15px}
 }
 #slw .slw-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
 #slw .slw-back{all:unset;cursor:pointer;font:600 15px/1.2 inherit;font-family:inherit;color:var(--brand);padding:8px 4px}
@@ -724,9 +728,9 @@ render();
     battery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3"/><path d="M11.5 9l-2 3.2h3l-2 3.3"/></svg>'
   };
   var TOOLS = [
-    { key: 'fit', tag: 'Solar check', title: 'Is solar right for my home?', who: 'Just starting to look?', desc: 'Checks your home, power use, roof and plans in 3 quick steps.', time: 'About 90 sec', mini: '<span class="slw-mk">Your result</span><span class="slw-pill">✓ Good fit for solar</span><span class="slw-mv">8 kW suits you</span><span class="slw-ms">Home, bill and roof checked</span>' },
-    { key: 'savings', tag: 'Savings', title: 'How much could I save?', who: 'Weighing up the cost?', desc: 'Your yearly saving, the right system size and payback.', time: 'About 45 sec', mini: '<span class="slw-mk">Estimated saving</span><span class="slw-mv">$1,450 a year</span><span class="slw-ms">Payback in about 5½ years</span><span class="slw-bars"><i style="height:90%"></i><i style="height:60%"></i><i style="height:40%"></i><i style="height:80%"></i></span>' },
-    { key: 'battery', tag: 'Battery', title: 'Is a battery worth it?', who: 'Thinking about a battery?', desc: 'Whether a battery suits you, what size, and the rebate.', time: 'About 45 sec', mini: '<span class="slw-mk">Your verdict</span><span class="slw-mv">13.5 kWh suits you</span><span class="slw-batt"><b></b><span>Worth it</span></span>' }
+    { key: 'fit', tag: 'Solar check', title: 'Is solar right for my home?', who: 'Just starting to look?', desc: 'Check the likely system size and whether solar suits your household.', time: 'About 90 sec', cta: 'Try Solar Check', mini: '<span class="slw-mk">Your result</span><span class="slw-pill">✓ Good fit for solar</span><span class="slw-mv">8 kW suits you</span><span class="slw-ms">Home, bill and roof checked</span>' },
+    { key: 'savings', tag: 'Savings', title: 'How much could I save?', who: 'Weighing up the cost?', desc: 'Explore your estimated power bill savings and how long solar could take to pay for itself.', time: 'About 45 sec', cta: 'Calculate My Savings', mini: '<span class="slw-mk">Estimated saving</span><span class="slw-mv">$1,450 a year</span><span class="slw-ms">Payback in about 5½ years</span><span class="slw-bars"><i style="height:90%"></i><i style="height:60%"></i><i style="height:40%"></i><i style="height:80%"></i></span>' },
+    { key: 'battery', tag: 'Battery', title: 'Is a battery worth it?', who: 'Thinking about a battery?', desc: 'Explore whether a battery suits your home, the size you may need and the rebates.', time: 'About 45 sec', cta: 'Check My Battery', mini: '<span class="slw-mk">Your verdict</span><span class="slw-mv">13.5 kWh suits you</span><span class="slw-batt"><b></b><span>Worth it</span></span>' }
   ];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function qs(name) { var m = location.search.match(new RegExp('[?&]' + name + '=([^&#]*)')); return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; }
@@ -793,7 +797,7 @@ render();
     function cards() {
       frame = null;
       root.innerHTML = '<div class="slw-head"><span class="slw-eb">Free from ' + esc(short) + '</span><h2>See what solar could do for your home</h2><p>Pick a quick check. Answers in a minute or two, no sign-up to start.</p></div><div class="slw-cards">' +
-        TOOLS.map(function (t, i) { return '<button type="button" class="slw-card" data-i="' + i + '"><span class="slw-prev"><span class="slw-tag">' + ICO[t.key] + t.tag + '</span><span class="slw-num">0' + (i + 1) + '</span><span class="slw-mini">' + t.mini + '</span></span><span class="slw-body"><h3>' + t.title + '</h3><p class="slw-for">' + t.who + '</p><p class="slw-desc">' + t.desc + '</p><span class="slw-meta"><span>⏱ ' + t.time + '</span><span>✓ No sign-up</span></span></span><span class="slw-go">Start →</span></button>'; }).join('') +
+        TOOLS.map(function (t, i) { return '<button type="button" class="slw-card" data-i="' + i + '"><span class="slw-prev"><span class="slw-tag">' + ICO[t.key] + t.tag + '</span><span class="slw-num">0' + (i + 1) + '</span><span class="slw-mini">' + t.mini + '</span></span><span class="slw-body"><h3>' + t.title + '</h3><p class="slw-for">' + t.who + '</p><p class="slw-desc">' + t.desc + '</p><span class="slw-meta"><span>⏱ ' + t.time + '</span><span>✓ Free result, no sign-up to start</span></span></span><span class="slw-go">' + t.cta + ' →</span></button>'; }).join('') +
         '</div><p class="slw-by">SLS</p>';
       [].forEach.call(root.querySelectorAll('.slw-card'), function (b) { b.addEventListener('click', function () { open(+b.getAttribute('data-i')); toParents({ type: 'slw-scroll', top: 0 }); }); });
       sendHeight();
