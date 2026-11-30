@@ -46,19 +46,21 @@ html,body{margin:0!important;padding:0!important;background:transparent!importan
 #slw .slw-go{margin:16px 22px 0;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;font-weight:700;font-size:16px;border-radius:12px;padding:14px 18px;transition:filter .2s}
 #slw .slw-card:hover .slw-go{filter:brightness(1.15)}
 @media(max-width:760px){
- #slw .slw-cards{grid-template-columns:1fr;gap:12px}
- #slw .slw-card{flex-direction:row;align-items:center;padding:14px 14px 14px 16px;border-radius:16px;gap:12px}
+ #slw .slw-cards{grid-template-columns:1fr;gap:14px}
+ #slw .slw-card{border-radius:18px;padding:0 0 16px}
  #slw .slw-card:hover{transform:none}
- #slw .slw-prev,#slw .slw-meta,#slw .slw-card p.slw-desc{display:none}
- #slw .slw-body{padding:0;min-width:0;display:block}
- #slw .slw-card h3{font-size:17px}
- #slw .slw-for{margin-top:2px}
- #slw .slw-go{margin:0;flex:none;padding:10px 14px;font-size:14px;white-space:nowrap}
+ #slw .slw-card:hover .slw-mini{transform:none}
+ #slw .slw-prev{height:auto;padding:46px 14px 14px}
+ #slw .slw-tag{top:12px;left:14px}
+ #slw .slw-num{top:14px;right:14px}
+ #slw .slw-mini{position:static;display:block;padding:12px 14px}
+ #slw .slw-mv{font-size:22px}
+ #slw .slw-bars{height:22px}
+ #slw .slw-meta,#slw .slw-card p.slw-desc{display:none}
+ #slw .slw-body{padding:14px 16px 0;gap:2px}
+ #slw .slw-card h3{font-size:18px}
+ #slw .slw-go{margin:12px 16px 0;padding:13px 14px;font-size:15px}
  #slw .slw-head h2{font-size:26px}
-}
-@media(max-width:480px){
- #slw .slw-card{flex-direction:column;align-items:stretch;gap:10px}
- #slw .slw-go{width:100%;box-sizing:border-box;padding:12px 14px;font-size:15px}
 }
 #slw .slw-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
 #slw .slw-back{all:unset;cursor:pointer;font:600 15px/1.2 inherit;font-family:inherit;color:var(--brand);padding:8px 4px}
@@ -799,7 +801,7 @@ render();
       root.innerHTML = '<div class="slw-head"><span class="slw-eb">Free from ' + esc(short) + '</span><h2>See what solar could do for your home</h2><p>Pick a quick check. Answers in a minute or two, no sign-up to start.</p></div><div class="slw-cards">' +
         TOOLS.map(function (t, i) { return '<button type="button" class="slw-card" data-i="' + i + '"><span class="slw-prev"><span class="slw-tag">' + ICO[t.key] + t.tag + '</span><span class="slw-num">0' + (i + 1) + '</span><span class="slw-mini">' + t.mini + '</span></span><span class="slw-body"><h3>' + t.title + '</h3><p class="slw-for">' + t.who + '</p><p class="slw-desc">' + t.desc + '</p><span class="slw-meta"><span>⏱ ' + t.time + '</span><span>✓ Free result, no sign-up to start</span></span></span><span class="slw-go">' + t.cta + ' →</span></button>'; }).join('') +
         '</div><p class="slw-by">SLS</p>';
-      [].forEach.call(root.querySelectorAll('.slw-card'), function (b) { b.addEventListener('click', function () { open(+b.getAttribute('data-i')); toParents({ type: 'slw-scroll', top: 0 }); }); });
+      [].forEach.call(root.querySelectorAll('.slw-card'), function (b) { b.addEventListener('click', function () { var ti = +b.getAttribute('data-i'); open(ti); toParents({ type: 'slw-scroll', top: 0 }); toParents({ type: 'slw-event', name: 'start', tool: TOOLS[ti].key, c: clientId }); }); });
       sendHeight();
     }
     function open(i) {
