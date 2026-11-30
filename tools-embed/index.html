@@ -751,7 +751,13 @@ render();
   /* ---- Look the client up in the Google Sheet ---- */
   if (!clientId) { off(null); return; }
   /* Demo for Social Ladder's own landing page: no sheet lookup, example branding, leads flagged installer-demo */
-  if (clientId === 'demo') { start({ __demo: true, business_name: 'Your Solar Co', short_name: 'Your Solar Co', brand_colour: '#14532d', accent_colour: '#22a35a', style: 'clean', phone: '0468 181 555', privacy_url: 'https://solar.socialladder.com.au/privacy-policy' }); return; }
+  if (clientId === 'demo') {
+    /* Landing-page "your brand" preview: ?b=<preset>&n=<business name>. Fixed presets only; name is cleaned and capped. */
+    var DP = { green: ['#14532d', '#22a35a', 'clean'], navy: ['#1e3a8a', '#f59e0b', 'bold'], teal: ['#0f4c5c', '#14b8a6', 'soft'], charcoal: ['#1f2937', '#ef4444', 'editorial'] };
+    var dp = DP[qs('b')] || DP.green;
+    var dn = qs('n').replace(/[^A-Za-z0-9 &'.,\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32) || 'Your Solar Co';
+    start({ __demo: true, business_name: dn, short_name: dn, brand_colour: dp[0], accent_colour: dp[1], style: dp[2], phone: '0468 181 555', privacy_url: 'https://solar.socialladder.com.au/privacy-policy' }); return;
+  }
   var done = false;
   var timer = setTimeout(function () { if (!done) { done = true; off(null); } }, 9000);
   window.__slwSheet = function (resp) {
