@@ -425,6 +425,15 @@ function checks(R){var a=S.a,c=[],ok='good',ck='check';
  if((route()!=='solar'||S.flow==='battery')&&R.reb.before&&R.reb.drop)row('Rebate deadline',ck,'Your battery rebate drops on '+R.reb.date+'. That’s about '+money(R.reb.drop)+' less on '+art(R.batt)+' '+R.batt+' kWh battery.');
  if(R.src!=='bill'&&R.src!=='usage')row('Your usage',ck,'You weren’t sure of your bill, so we used a typical South Australian home'+(a.people?' with '+LABEL('people',a.people)+(a.people==='1'?' person':' people'):'')+'.');
  return c.slice(0,6)}
+/* report_html: the homeowner's result as email-safe rows (tables + inline styles) for GHL emails, e.g. {{inboundWebhookRequest.report_html}} */
+function emailRows(R,head,rt){var F='font-family:Arial,Helvetica,sans-serif;',rows=[['Daily use','About '+Math.round(R.kwh)+' kWh a day'],['Suggested system',R.kw+' kW'],['Yearly saving','About '+money(R.lo)+'–'+money(R.hi)]];
+ if(R.payback)rows.push(['Payback','About '+R.payback+' years']);
+ if(rt!=='solar')rows.push(['Battery',R.batt+' kWh'+(R.reb.now?', rebate about '+money(R.reb.now)+(R.reb.before?' before '+R.reb.date:''):'')]);
+ var h='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="'+F+'font-size:19px;line-height:26px;font-weight:bold;color:#0B1B3F;padding:0 0 14px 0;">'+esc(head)+'</td></tr><tr><td style="padding:0 0 6px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">';
+ rows.forEach(function(r){h+='<tr><td style="'+F+'font-size:14px;line-height:20px;color:#5B6B8C;padding:9px 12px 9px 0;border-top:1px solid #DDE6FA;" width="42%" valign="top">'+esc(r[0])+'</td><td align="right" style="'+F+'font-size:15px;line-height:20px;font-weight:bold;color:#0B1B3F;padding:9px 0;border-top:1px solid #DDE6FA;" valign="top">'+esc(r[1])+'</td></tr>'});
+ h+='</table></td></tr>';
+ checks(R).forEach(function(x){var g=x.f==='good';h+='<tr><td style="padding:8px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td width="30" valign="top" style="padding:2px 0 0 0;"><div style="'+F+'width:22px;height:22px;line-height:22px;border-radius:11px;text-align:center;font-size:13px;font-weight:bold;color:#FFFFFF;background-color:'+(g?'#16A34A':'#F59E0B')+';">'+(g?'&#10003;':'!')+'</div></td><td valign="top" style="'+F+'font-size:14px;line-height:21px;color:#33415C;"><b style="color:#0B1B3F;">'+esc(x.l)+'.</b> '+esc(x.t)+'</td></tr></table></td></tr>'});
+ return h+'</table>'}
 function findings(R){return checks(R).map(function(x){return x.l+': '+x.t})}
 function checksHtml(R){var c=checks(R);if(!c.length)return '';var good=c.filter(function(x){return x.f==='good'}).length;
  return '<div class="checks"><p class="chh">Your home, checked <span>'+good+' of '+c.length+' look good</span></p><ul>'+c.map(function(x){return '<li class="'+x.f+'"><span class="cm" aria-hidden="true">'+(x.f==='good'?'✓':'!')+'</span><span><b>'+esc(x.l)+'</b>'+esc(x.t)+'</span></li>'}).join('')+'</ul></div>'}
@@ -656,7 +665,7 @@ function payload(f,event){var R=calc(),V=verdict(R),a=S.a,p=new URLSearchParams(
  var head=headline(R,V),L=link();set('result_title',head);set('headline_figure',S.flow==='battery'?R.batt+' kWh':money(R.save)+' a year');
  set('results_link',L);set('results_url',L);
  var txt=[head,'Uses about '+Math.round(R.kwh)+' units (kWh) a day','Suggested system: '+R.kw+' kW, saving about '+money(R.lo)+'–'+money(R.hi)+' a year'+(R.payback?', payback about '+R.payback+' years':'')].concat(rt!=='solar'?['Battery: '+R.batt+' kWh'+(R.reb.now?', rebate about '+money(R.reb.now)+(R.reb.before?' before '+R.reb.date:''):'')]:[]).concat(findings(R)).join('\n');
- set('report_text',txt);set('report_summary',txt);set('demo',DEMO?'installer-demo':'');
+ set('report_text',txt);set('report_summary',txt);set('report_html',emailRows(R,head,rt));set('demo',DEMO?'installer-demo':'');
  return p}
 function send(p){if(!C.webhookUrl)return Promise.resolve(false);return fetch(C.webhookUrl,{method:'POST',mode:'no-cors',body:p,keepalive:true}).then(function(){return true})}
 
