@@ -825,7 +825,7 @@ render();
       var t = TOOLS[i], o = {}; for (var k in cfg) o[k] = cfg[k]; o.flow = t.key;
       var pre = '<script>window.SLF_OVERRIDE=' + JSON.stringify(o) + ';window.SLF_EMBED=true;' + (restoreQ ? 'window.SLQ_RESTORE=' + JSON.stringify(restoreQ) + ';' : '') + '<\/script>';
       restoreQ = null;
-      root.innerHTML = '<div class="slw-top"><button type="button" class="slw-back">← All checks</button><span class="slw-title">' + esc(t.title) + '</span></div><iframe class="slw-frame" title="' + esc(t.title) + '"></iframe><p class="slw-by">SLS</p>';
+      root.innerHTML = '<div class="slw-top"><button type="button" class="slw-back">← All checks</button><span class="slw-title">' + esc(t.title) + '</span></div><iframe class="slw-frame" title="' + esc(t.title) + '"></iframe>' + (c.__homeowner ? '' : '<p class="slw-by">SLS</p>');
       root.querySelector('.slw-back').addEventListener('click', cards);
       frame = root.querySelector('.slw-frame');
       frame.srcdoc = '<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(t.title) + '</title>' +
