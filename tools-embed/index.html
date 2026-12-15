@@ -591,7 +591,7 @@ function introAct(act){var I=S.intro||(S.intro={step:'ask',sel:[]}),av=avail(),y
   I.sel=sel;I.choice='share';I.ts=new Date().toISOString();S.shared=true;PNAMES=sel.join(' and ');
   I.text='Shared with '+PNAMES+' after the homeowner ticked them by name and tapped “Share my details with the businesses I picked”.';
   var bt=document.querySelector('[data-intro=share]');if(bt){bt.disabled=true;bt.textContent='Sending…'}
-  send(payload(S.lead,'intro_update')).then(function(ok){if(!ok)throw 0;I.step='shared';track('installer_request',{count:sel.length,installers:sel});go()}).catch(function(){I.sel=prev.sel;I.choice=prev.choice;I.ts=prev.ts;I.text=prev.text;S.shared=false;PNAMES='';if(bt){bt.disabled=false;bt.textContent='Share my details with the businesses I picked'}ie('We couldn’t send that just now. Please try again in a moment.')});
+  send(payload(S.lead,'intro_update')).then(function(ok){if(!ok)throw 0;I.step='shared';track('installer_request',{count:sel.length,installers:sel,lead_id:S.leadId});go()}).catch(function(){I.sel=prev.sel;I.choice=prev.choice;I.ts=prev.ts;I.text=prev.text;S.shared=false;PNAMES='';if(bt){bt.disabled=false;bt.textContent='Share my details with the businesses I picked'}ie('We couldn’t send that just now. Please try again in a moment.')});
   return}
  else if(act==='wait'){I.step='wait';I.choice='waitlist';I.ts=new Date().toISOString();track('installer_waitlist')}
  else if(act==='no'){if(I.choice==='no')return;I.step='no';I.choice='no';track('installer_declined')}
