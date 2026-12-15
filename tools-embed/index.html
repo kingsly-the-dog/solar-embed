@@ -542,7 +542,7 @@ function reportHtml(R){var a=S.a,rt=route(),h='';
    '<tr class="pick"><td>'+R.kw+' kW (suggested)</td><td>'+money(R.save)+'</td><td>'+(R.price?money(R.price.low)+'–'+money(R.price.high):'—')+'</td></tr>'+
    (R.alt!==R.kw?'<tr><td>'+R.alt+' kW</td><td>'+money(R.altSave)+'</td><td>'+(R.altPrice?money(R.altPrice.low)+'–'+money(R.altPrice.high):'—')+'</td></tr>':'')+
    '</table><p style="margin-top:8px">Prices are typical South Australian ranges after the federal solar discount. Your installer confirms the final price after a quick look at your roof and switchboard.</p></div>'}
- if(rt!=='solar'||S.flow==='battery'){var rb=R.reb;h+='<div class="sec"><h3>Your battery and rebate</h3><p>'+art(R.batt,1)+' '+R.batt+' kWh battery suits your evening use.'+(R.bprice?' Typical price: '+money(R.bprice.low)+'–'+money(R.bprice.high)+'.':'')+'</p>'+(rb.now?'<p>Federal battery rebate: about <b>'+money(rb.now)+'</b>'+(rb.before?' if installed before '+esc(rb.date)+', then about '+money(rb.after)+'.':'.')+'</p>':'')+'</div>'}
+ if(rt!=='solar'||S.flow==='battery'){var rb=R.reb;h+='<div class="sec"><h3>Your battery and rebate</h3><p>'+art(R.batt,1)+' '+R.batt+' kWh battery suits your evening use.'+(R.bprice?' Typical price: '+money(R.bprice.low)+'–'+money(R.bprice.high)+'.':'')+'</p>'+(rb.now?'<p>Federal battery rebate: about <b>'+money(rb.now)+'</b>'+(rb.before?' if installed before '+esc(rb.date)+', then about '+money(rb.after)+'.':'.')+'</p>':HOME?'<p>Battery rebates may be available. Check current eligibility before you buy, and ask each installer whether their price already includes any rebate.</p>':'')+'</div>'}
  h+='<div class="sec"><h3>What to ask when you compare quotes</h3><ul class="asks"><li>Is the price after the federal discount, and what is included?</li><li>Which exact panel, inverter'+(rt!=='solar'?' and battery':'')+' models, and what warranties come with each?</li><li>Who does the install — your own team or subcontractors?</li><li>Do I need a switchboard or meter upgrade, and is that in the price?</li><li>How will the system be monitored, and who do I call if something goes wrong?</li></ul></div>';
  return h}
 
@@ -808,6 +808,8 @@ render();
     var base = /^https?:\/\//.test(parentPage) ? parentPage : location.href.split('#')[0];
     var cfg = { id: clientId, demo: !!c.__demo, demoFollowUp: 'Steve from Social Ladder', name: name, shortName: short, brandColor: brand, accent: accent, theme: st.theme, fontHead: st.fontHead, fontBody: st.fontBody,
       homeowner: !!c.__homeowner, partners: c.__homeowner ? PILOT_INSTALLERS.slice(0, 2) : [], phone: String(c.phone || ''), privacyUrl: String(c.privacy_url || '').trim() || DEFAULT_PRIVACY, webhookUrl: LEAD_HOOK, resultsBaseUrl: base, poweredBy: 'SLS' };
+    /* Homeowner page: no rebate dollar figures or deadline countdown until they're confirmed from a current source */
+    if (c.__homeowner) cfg.batteryRebate = {};
     var tpl = document.getElementById('slq-tpl');
     var frame = null, restoreQ = null;
 
