@@ -839,8 +839,9 @@ render();
      Example: { name: 'Example Solar Pty Ltd', area: 'Southern Adelaide', about: 'CEC-accredited · solar and batteries', serves: ['51', '515'] }
      serves = postcode starts (blank = all of SA). Empty list = homeowners who want quotes join a waitlist instead. */
   var PILOT_INSTALLERS = [];
+  var HOME_NAME = 'SA Solar Check';  /* homeowner page brand (run by Social Ladder). Change together with the page. */
   if (clientId === 'homeowner') {
-    start({ __homeowner: true, business_name: 'Social Ladder', short_name: 'Social Ladder', brand_colour: '#2457F5', accent_colour: '#7DD3FC', style: 'clean', phone: '0468 181 555', privacy_url: 'https://solar.socialladder.com.au/privacy-policy' }); return;
+    start({ __homeowner: true, business_name: HOME_NAME, short_name: HOME_NAME, brand_colour: '#287A52', accent_colour: '#F2A93B', style: 'soft', phone: '0468 181 555', privacy_url: 'https://solar.socialladder.com.au/privacy-policy' }); return;
   }
   var done = false;
   var timer = setTimeout(function () { if (!done) { done = true; off(null); } }, 9000);
