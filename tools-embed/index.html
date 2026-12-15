@@ -537,15 +537,15 @@ function gateHtml(R){var needPc=!/^\d{4}$/.test(S.a.postcode||'');
  var blur=function(x){return '<span class="blur" aria-hidden="true">'+String(x).replace(/\d/g,function(){return String(Math.floor(Math.random()*10))})+'</span>'};
  var days=rb.before&&C.batteryRebate&&C.batteryRebate.dropDate?Math.ceil((new Date(C.batteryRebate.dropDate+'T00:00:00')-Date.now())/864e5):0;
  var items=[];
- if(newSys&&R.price)items.push(['💲','A fair price for your '+R.kw+' kW system',blur(money(R.price.low)+'–'+money(R.price.high))+' — so you can spot an overpriced quote straight away']);
+ if(newSys&&R.price)items.push(['💲',(HOME?'An indicative price range for your ':'A fair price for your ')+R.kw+' kW system',blur(money(R.price.low)+'–'+money(R.price.high))+' — so you can spot an overpriced quote straight away']);
  if(newSys&&R.alt!==R.kw)items.push(['📊','Which size pays back fastest',R.kw+' kW vs '+R.alt+' kW, side by side: price, yearly saving and payback']);
  if(batt&&rb.now)items.push(['⏰',rb.before?'Your rebate deadline: '+rb.date:'Your battery rebate',(rb.before?'How to lock in about '+money(rb.now)+' off '+art(R.batt)+' '+R.batt+' kWh battery, and the timeline installers need to hit it':'About '+money(rb.now)+' off '+art(R.batt)+' '+R.batt+' kWh battery, and how to claim it')]);
- if(batt&&R.bprice&&!rb.now)items.push(['🔋','A fair price for your battery',blur(money(R.bprice.low)+'–'+money(R.bprice.high))]);
+ if(batt&&R.bprice&&!rb.now)items.push(['🔋',HOME?'An indicative price range for your battery':'A fair price for your battery',blur(money(R.bprice.low)+'–'+money(R.bprice.high))]);
  items.push(['✅','5 questions that catch a bad quote','What to ask every installer, so nothing gets left out of the price']);
  items.push(['📩','A copy to keep','Emailed to you, with a link to come back to']);
  var urgent=batt&&rb.before&&rb.drop&&days>0&&days<=90?'<p class="urg">⏳ Battery rebates drop in '+days+' day'+(days===1?'':'s')+' — about '+money(rb.drop)+' less on '+art(R.batt)+' '+R.batt+' kWh battery.</p>':'';
  if(HOME){items=items.filter(function(x){return x[1]!=='A copy to keep'}).slice(0,3);urgent=''}
- return '<form class="gate" id="gate" novalidate><span class="geb">Your free full report is ready</span><h3>Know a fair price before anyone quotes you.</h3><p class="gb">Built from your answers, for your home. Here’s what’s inside:</p>'+
+ return '<form class="gate" id="gate" novalidate><span class="geb">Your free full report is ready</span><h3>'+(HOME?'Know what to expect to pay before anyone quotes you.':'Know a fair price before anyone quotes you.')+'</h3><p class="gb">Built from your answers, for your home. Here’s what’s inside:</p>'+
  '<ul class="inc">'+items.slice(0,HOME?3:5).map(function(x){return '<li><span class="ii" aria-hidden="true">'+x[0]+'</span><span><b>'+esc(x[1])+'</b><small>'+x[2]+'</small></span></li>'}).join('')+'</ul>'+urgent+
  '<p class="gnow">'+(HOME?'Where should we email it?':'Where should we send it?')+'</p>'+
  '<label class="f" for="g_first">First name</label><input class="in" id="g_first" autocomplete="given-name" required>'+
@@ -602,7 +602,7 @@ document.addEventListener('change',function(e){var t=e.target;if(!t.getAttribute
 
 function extrasHtml(){if(S.extrasSent)return '<div class="extra"><h3>Thanks — your report is updated.</h3><p class="gb" style="margin:0">'+(HOME?(S.shared?esc(PNAMES)+' will have these answers too.':'Saved to your report.'):esc(NAME)+' will have these answers when they call.')+'</p></div>';
  if(S.extrasSkipped)return '';
- return '<div class="extra" id="extra"><h3>Make your report more accurate</h3><p class="gb" style="margin:0;font-size:14px;color:var(--muted)">Optional. Add a quote and we’ll check it against a fair price.</p>'+(S.a.bpri?'':qHtml('priority').replace('<button type="button" class="link skip" data-skip="priority">Skip</button>',''))+qHtml('quotes')+upHtml()+'<div class="ctrl"><button type="button" class="btn" id="exSave">Save to my report</button></div><button type="button" class="link skip" id="exSkip">Skip — I’m done</button></div>'}
+ return '<div class="extra" id="extra"><h3>Make your report more accurate</h3><p class="gb" style="margin:0;font-size:14px;color:var(--muted)">Optional. Add a quote and we’ll check it against a '+(HOME?'typical':'fair')+' price.</p>'+(S.a.bpri?'':qHtml('priority').replace('<button type="button" class="link skip" data-skip="priority">Skip</button>',''))+qHtml('quotes')+upHtml()+'<div class="ctrl"><button type="button" class="btn" id="exSave">Save to my report</button></div><button type="button" class="link skip" id="exSkip">Skip — I’m done</button></div>'}
 function fld(id,label,val,ph,mode){return '<div class="mf"><label for="'+id+'">'+label+'</label><input class="in" id="'+id+'" inputmode="'+(mode||'decimal')+'" placeholder="'+ph+'" value="'+esc(val||'')+'"></div>'}
 function upHtml(){var u=S.up,mb=u.mb||{},mq=u.mq||{};
  var h='<div class="q"><h2>'+(u.bill&&u.bill.dailyKwh?'Got a quote? Let’s check it':'Got your power bill or a quote?')+' <span class="opt-tag">(optional)</span></h2><p class="help">A PDF, a photo or a screenshot all work. We read the numbers from a PDF for you. From a photo, just type 2 or 3 numbers below.</p>'+
@@ -619,7 +619,7 @@ function quoteTable(qs){var L='ABC';return '<div class="qt"><p class="qth">'+(qs
  '<tr><td>Price</td>'+qs.map(function(q){return '<td>'+(q.price?money(q.price):'—')+'</td>'}).join('')+'</tr>'+
  '<tr><td>Per kW</td>'+qs.map(function(q){return '<td>'+(q.kw&&q.price&&!q.batteryKwh?money(q.price/q.kw):'—')+'</td>'}).join('')+'</tr>'+
  (qs.some(function(q){return q.brands})?'<tr><td>Brands</td>'+qs.map(function(q){return '<td>'+esc(q.brands||'—')+'</td>'}).join('')+'</tr>':'')+
- '<tr><td>Fair price?</td>'+qs.map(function(q){return '<td><b>'+esc(quoteVerdict(q)||'Need size and price')+'</b></td>'}).join('')+'</tr></table><p class="mhint" style="margin-top:6px">'+esc(SHORT)+' can go through '+(qs.length>1?'them':'it')+' with you line by line.</p></div>'}
+ '<tr><td>'+(HOME?'In the typical range?':'Fair price?')+'</td>'+qs.map(function(q){return '<td><b>'+esc(quoteVerdict(q)||'Need size and price')+'</b></td>'}).join('')+'</tr></table><p class="mhint" style="margin-top:6px">'+esc(SHORT)+' can go through '+(qs.length>1?'them':'it')+' with you line by line.</p></div>'}
 function upSummary(){var u=S.up,h='';
  if(u.billBusy||u.quoteBusy)h+='<p class="upmsg">Reading your PDF…</p>';
  if(u.billPhoto&&!u.bill)h+='<p class="upmsg">Got your photo. We can’t read photos automatically yet, so type the numbers from it below, or keep it handy for your call with '+esc(SHORT)+'.</p>';
