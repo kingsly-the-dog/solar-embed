@@ -13,6 +13,7 @@ html,body{margin:0!important;padding:0!important;background:transparent!importan
 #slw *{box-sizing:border-box}
 #slw .slw-load{padding:40px 0;text-align:center;color:#6B7A74;font-size:15px}
 #slw .slw-head{text-align:center;margin:0 auto 26px;max-width:640px}
+#slw .slw-lead{text-align:center;margin:4px auto 18px;font-size:16px;font-weight:600;color:#0B1B3F}
 #slw .slw-eb{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:color-mix(in srgb,var(--accent) 18%,#fff);padding:6px 12px;border-radius:999px;margin-bottom:12px}
 #slw .slw-head h2{font-family:var(--fh,inherit);font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0 0 10px;color:#111}
 #slw .slw-head p{margin:0;color:#4B5563;font-size:17px;line-height:1.5}
@@ -157,6 +158,7 @@ button{font:inherit}
 .ck{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13px;color:var(--ink2);line-height:1.45}
 .ck input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--brand)}
 .ck a{color:var(--brand)}
+.ck2{margin-top:10px;padding:10px 12px;border-radius:10px;background:#F4F7FB}
 .gate .btn{margin-top:16px;max-width:none}
 .trust{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-size:14.5px;line-height:1.4;color:var(--ink)}
 .trust b{color:var(--brand)}
@@ -172,6 +174,28 @@ table.t th,table.t td{text-align:left;padding:9px 8px;border-bottom:1px solid va
 table.t th{font-size:12.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 table.t tr.pick td{font-weight:700;color:var(--brand)}
 .asks{margin:0;padding-left:20px}.asks li{margin:6px 0;font-size:15px;color:var(--ink2)}
+.intro{margin:0 0 22px;padding:20px;border-radius:var(--r);background:color-mix(in srgb,var(--brand) 6%,#fff);border:1.5px solid color-mix(in srgb,var(--brand) 30%,#fff)}
+.intro h3{margin:6px 0 6px}
+.intro .gb{margin:0;color:var(--ink2);font-size:15px}
+.intro .btn{width:100%;margin-top:14px}
+.intro .in{max-width:none;margin-top:6px;font-size:17px}
+.intro .f{display:block;margin-top:14px;font-weight:700;font-size:14px}
+.ichoice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.ichoice .btn{margin-top:10px}
+.btn.btn2{background:#fff!important;color:var(--brand)!important;border:2px solid var(--brand)!important;box-shadow:none!important}
+@media (max-width:520px){.ichoice{grid-template-columns:1fr}}
+.fo{font-weight:500;color:var(--muted);font-size:13px}
+.gpriv{margin:14px 0 0;font-size:13px;color:var(--ink2)}
+.gpriv a{color:var(--brand)}
+.intro .iskip{display:block;margin:12px auto 0}
+.ilist{margin:10px 0 0;padding:0;list-style:none;font-size:14.5px}
+.ilist li{padding:3px 0 3px 24px;position:relative}
+.ilist li:before{content:'✓';position:absolute;left:2px;color:var(--brand);font-weight:800}
+.ipick{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-top:10px;border-radius:12px;background:#fff;border:1.5px solid var(--line);cursor:pointer}
+.ipick input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--brand)}
+.ipick small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.ismall{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.45}
+.inote{margin:0 0 18px;font-size:14px;color:var(--muted)}
 .extra{margin-top:24px;padding:18px;border-radius:var(--r);border:1.5px dashed color-mix(in srgb,var(--accent) 45%,var(--line))}
 .extra h3{font-family:var(--fh);font-size:19px;margin:0 0 4px;color:var(--brand)}
 .extra .q{margin-top:14px}.extra .q h2{font-size:17px}
@@ -307,6 +331,8 @@ var C=window.SLF_CONFIG||{};if(window.SLF_OVERRIDE){for(var k in window.SLF_OVER
 var EMBED=!!window.SLF_EMBED,R=document.documentElement,A=C.assumptions||{};
 var YIELD=+A.yieldKwhPerKwDay||4.1,BUY=+A.buyCents||35,FIT=(A.feedInCents!=null?+A.feedInCents:5),SUP=(A.supplyDollarsPerDay!=null?+A.supplyDollarsPerDay:1);
 var NAME=C.name||'your installer',SHORT=C.shortName||NAME,DEMO=!!C.demo;
+/* Homeowner pilot (Social Ladder's own homeowner page): installers are only told about a lead if the homeowner ticks the share box, naming them (max 2). */
+var HOME=!!C.homeowner,PARTNERS=(C.partners||[]).filter(function(p){return p&&p.name}),PNAMES='',CONSENT_V='homeowner-v1.3 (16 Dec 2026)';
 /* Branding */
 R.style.setProperty('--brand',C.brandColor||'#023831');R.style.setProperty('--accent',C.accent||'#58ab54');
 var th=C.theme||{};R.setAttribute('data-preset',th.preset||'clean');
@@ -471,7 +497,7 @@ function renderQ(){var sc=screens();if(S.i>=sc.length)S.i=sc.length-1;var cur=sc
 
 function next(){var sc=screens(),cur=sc[S.i],miss=cur.q.filter(function(id){return !Q[id].optional&&!answered(id)});
  if(miss.length){S.err=miss[0]==='postcode'?'Please enter your 4-digit postcode.':'Please choose an answer'+(cur.q.length>1?' for each question':'')+' to continue.';renderQ();var el=document.querySelector('[data-q="'+miss[0]+'"]');if(el&&!mobile())el.scrollIntoView({block:'center'});return}
- track('step',{step:S.i+1,of:sc.length});
+ track('step',{step:S.i+1,of:sc.length,q:cur.q.join('+')});
  if(S.i<sc.length-1){S.i++;renderQ();toTop()}else showResult()}
 
 /* ---------- Render: result ---------- */
@@ -506,28 +532,31 @@ function headline(R,V){if(S.flow==='savings')return 'You could save about '+mone
  return V.h}
 
 function gateHtml(R){var needPc=!/^\d{4}$/.test(S.a.postcode||'');
- var trust=DEMO?'<b>In a live version, only your business contacts the homeowner.</b> Their details are never shared or resold. (As this is a demo, '+esc(C.demoFollowUp||'we')+' may follow up.)':'<b>Only '+esc(NAME)+' will contact you.</b> We never share or resell your details.';
+ var trust=HOME?'<b>No installer gets your details at this step.</b> Afterwards you can choose to see local businesses, or not.':DEMO?'<b>In a live version, only your business contacts the homeowner.</b> Their details are never shared or resold. (As this is a demo, '+esc(C.demoFollowUp||'we')+' may follow up.)':'<b>Only '+esc(NAME)+' will contact you.</b> We never share or resell your details.';
  var a=S.a,rt=route(),newSys=a.solar!=='both'&&a.solar!=='panels'&&!(S.flow==='battery'&&a.interest==='battery'),batt=rt!=='solar'||S.flow==='battery',rb=R.reb;
  var blur=function(x){return '<span class="blur" aria-hidden="true">'+String(x).replace(/\d/g,function(){return String(Math.floor(Math.random()*10))})+'</span>'};
  var days=rb.before&&C.batteryRebate&&C.batteryRebate.dropDate?Math.ceil((new Date(C.batteryRebate.dropDate+'T00:00:00')-Date.now())/864e5):0;
  var items=[];
- if(newSys&&R.price)items.push(['💲','A fair price for your '+R.kw+' kW system',blur(money(R.price.low)+'–'+money(R.price.high))+' — so you can spot an overpriced quote straight away']);
+ if(newSys&&R.price)items.push(['💲',(HOME?'An indicative price range for your ':'A fair price for your ')+R.kw+' kW system',blur(money(R.price.low)+'–'+money(R.price.high))+' — so you can spot an overpriced quote straight away']);
  if(newSys&&R.alt!==R.kw)items.push(['📊','Which size pays back fastest',R.kw+' kW vs '+R.alt+' kW, side by side: price, yearly saving and payback']);
  if(batt&&rb.now)items.push(['⏰',rb.before?'Your rebate deadline: '+rb.date:'Your battery rebate',(rb.before?'How to lock in about '+money(rb.now)+' off '+art(R.batt)+' '+R.batt+' kWh battery, and the timeline installers need to hit it':'About '+money(rb.now)+' off '+art(R.batt)+' '+R.batt+' kWh battery, and how to claim it')]);
- if(batt&&R.bprice&&!rb.now)items.push(['🔋','A fair price for your battery',blur(money(R.bprice.low)+'–'+money(R.bprice.high))]);
+ if(batt&&R.bprice&&!rb.now)items.push(['🔋',HOME?'An indicative price range for your battery':'A fair price for your battery',blur(money(R.bprice.low)+'–'+money(R.bprice.high))]);
  items.push(['✅','5 questions that catch a bad quote','What to ask every installer, so nothing gets left out of the price']);
  items.push(['📩','A copy to keep','Emailed to you, with a link to come back to']);
  var urgent=batt&&rb.before&&rb.drop&&days>0&&days<=90?'<p class="urg">⏳ Battery rebates drop in '+days+' day'+(days===1?'':'s')+' — about '+money(rb.drop)+' less on '+art(R.batt)+' '+R.batt+' kWh battery.</p>':'';
- return '<form class="gate" id="gate" novalidate><span class="geb">Your free full report is ready</span><h3>Know a fair price before anyone quotes you.</h3><p class="gb">Built from your answers, for your home. Here’s what’s inside:</p>'+
- '<ul class="inc">'+items.slice(0,5).map(function(x){return '<li><span class="ii" aria-hidden="true">'+x[0]+'</span><span><b>'+esc(x[1])+'</b><small>'+x[2]+'</small></span></li>'}).join('')+'</ul>'+urgent+
- '<p class="gnow">Where should we send it?</p>'+
+ if(HOME){items=items.filter(function(x){return x[1]!=='A copy to keep'}).slice(0,3);urgent=''}
+ return '<form class="gate" id="gate" novalidate><span class="geb">Your free full report is ready</span><h3>'+(HOME?'Know what to expect to pay before anyone quotes you.':'Know a fair price before anyone quotes you.')+'</h3><p class="gb">Built from your answers, for your home. Here’s what’s inside:</p>'+
+ '<ul class="inc">'+items.slice(0,HOME?3:5).map(function(x){return '<li><span class="ii" aria-hidden="true">'+x[0]+'</span><span><b>'+esc(x[1])+'</b><small>'+x[2]+'</small></span></li>'}).join('')+'</ul>'+urgent+
+ '<p class="gnow">'+(HOME?'Where should we email it?':'Where should we send it?')+'</p>'+
  '<label class="f" for="g_first">First name</label><input class="in" id="g_first" autocomplete="given-name" required>'+
- '<label class="f" for="g_phone">Mobile</label><input class="in" id="g_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="04xx xxx xxx" required>'+
+ (HOME?'':'<label class="f" for="g_phone">Mobile</label><input class="in" id="g_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="04xx xxx xxx" required>')+
  '<label class="f" for="g_email">Email</label><input class="in" id="g_email" type="email" autocomplete="email" required>'+
- (needPc?'<label class="f" for="g_pc">Postcode</label><input class="in" id="g_pc" inputmode="numeric" autocomplete="postal-code" maxlength="4" placeholder="e.g. 5162" required>':'')+
+ (HOME?'<label class="f" for="g_phone">Mobile <span class="fo">(optional)</span></label><input class="in" id="g_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="04xx xxx xxx">':'')+
+ (needPc?'<label class="f" for="g_pc">Postcode'+(HOME?' <span class="fo">(so prices and local options match your area)</span>':'')+'</label><input class="in" id="g_pc" inputmode="numeric" autocomplete="postal-code" maxlength="4" placeholder="e.g. 5162" required>':'')+
  '<div class="hp" aria-hidden="true"><label>Leave blank<input id="g_site" tabindex="-1" autocomplete="off"></label></div>'+
- '<label class="ck"><input type="checkbox" id="g_ok"><span>Send me my report and let '+esc(SHORT)+' contact me about it by phone, text or email. <a href="'+esc(C.privacyUrl||'#')+'" target="_blank" rel="noopener">Privacy policy</a>.</span></label>'+
- '<button class="btn" type="submit" id="g_btn">Unlock my full report</button><p class="gfree">Free · No obligation · Takes 10 seconds</p>'+
+ (HOME?'<p class="gpriv">We’ll email your report to you. <a href="'+esc(C.privacyUrl||'#')+'" target="_blank" rel="noopener">Privacy policy</a>.</p><label class="ck ck2"><input type="checkbox" id="g_fu"><span><b>Optional:</b> It’s OK for '+esc(SHORT)+' to follow up about my report by phone, text or email.</span></label>':'<label class="ck"><input type="checkbox" id="g_ok"><span>Send me my report and let '+esc(SHORT)+' contact me about it by phone, text or email. <a href="'+esc(C.privacyUrl||'#')+'" target="_blank" rel="noopener">Privacy policy</a>.</span></label>')+
+ (HOME?'<label class="ck ck2"><input type="checkbox" id="g_ai"><span><b>Optional:</b> I’m happy to try an automated (AI) follow-up that answers my solar questions, if '+esc(SHORT)+' offers one later.</span></label>':'')+
+ '<button class="btn" type="submit" id="g_btn">'+(HOME?'Email my full report':'Unlock my full report')+'</button><p class="gfree">Free · No obligation · Takes 10 seconds</p>'+
  '<p class="trust"><span class="lk" aria-hidden="true">🔒</span><span>'+trust+'</span></p>'+
  '<p class="err" id="gErr" role="alert"></p></form>'}
 
@@ -537,13 +566,43 @@ function reportHtml(R){var a=S.a,rt=route(),h='';
    '<tr class="pick"><td>'+R.kw+' kW (suggested)</td><td>'+money(R.save)+'</td><td>'+(R.price?money(R.price.low)+'–'+money(R.price.high):'—')+'</td></tr>'+
    (R.alt!==R.kw?'<tr><td>'+R.alt+' kW</td><td>'+money(R.altSave)+'</td><td>'+(R.altPrice?money(R.altPrice.low)+'–'+money(R.altPrice.high):'—')+'</td></tr>':'')+
    '</table><p style="margin-top:8px">Prices are typical South Australian ranges after the federal solar discount. Your installer confirms the final price after a quick look at your roof and switchboard.</p></div>'}
- if(rt!=='solar'||S.flow==='battery'){var rb=R.reb;h+='<div class="sec"><h3>Your battery and rebate</h3><p>'+art(R.batt,1)+' '+R.batt+' kWh battery suits your evening use.'+(R.bprice?' Typical price: '+money(R.bprice.low)+'–'+money(R.bprice.high)+'.':'')+'</p>'+(rb.now?'<p>Federal battery rebate: about <b>'+money(rb.now)+'</b>'+(rb.before?' if installed before '+esc(rb.date)+', then about '+money(rb.after)+'.':'.')+'</p>':'')+'</div>'}
+ if(rt!=='solar'||S.flow==='battery'){var rb=R.reb;h+='<div class="sec"><h3>Your battery and rebate</h3><p>'+art(R.batt,1)+' '+R.batt+' kWh battery suits your evening use.'+(R.bprice?' Typical price: '+money(R.bprice.low)+'–'+money(R.bprice.high)+'.':'')+'</p>'+(rb.now?'<p>Federal battery rebate: about <b>'+money(rb.now)+'</b>'+(rb.before?' if installed before '+esc(rb.date)+', then about '+money(rb.after)+'.':'.')+'</p>':HOME?'<p>Battery rebates may be available. Check current eligibility before you buy, and ask each installer whether their price already includes any rebate.</p>':'')+'</div>'}
  h+='<div class="sec"><h3>What to ask when you compare quotes</h3><ul class="asks"><li>Is the price after the federal discount, and what is included?</li><li>Which exact panel, inverter'+(rt!=='solar'?' and battery':'')+' models, and what warranties come with each?</li><li>Who does the install — your own team or subcontractors?</li><li>Do I need a switchboard or meter upgrade, and is that in the price?</li><li>How will the system be monitored, and who do I call if something goes wrong?</li></ul></div>';
  return h}
 
-function extrasHtml(){if(S.extrasSent)return '<div class="extra"><h3>Thanks — your report is updated.</h3><p class="gb" style="margin:0">'+esc(NAME)+' will have these answers when they call.</p></div>';
+/* ---------- Homeowner pilot: optional installer introduction, after the report ---------- */
+function avail(){var pc=S.a.postcode||'';return PARTNERS.filter(function(p){return !p.serves||!p.serves.length||p.serves.some(function(x){return pc.indexOf(String(x))===0})})}
+function introHtml(){var I=S.intro||(S.intro={step:'ask',sel:[]}),av=avail(),pc=/^\d{4}$/.test(S.a.postcode||'')?S.a.postcode:'you',h='<div class="intro" id="intro">';
+ if(I.step==='no')return '<p class="inote">No installer has your details. Changed your mind? <button type="button" class="link" data-intro="show" style="margin:0">Show me local installers</button></p>';
+ if(I.step==='ask')h+='<h3>Would you like to explore local options?</h3><p class="gb">If you’re thinking about making a change, you can see local solar businesses that cover your area and choose who you’d like to hear from. There’s no obligation to ask for a quote.</p><div class="ichoice"><button type="button" class="btn" data-intro="show">Show me local installers</button><button type="button" class="btn btn2" data-intro="no">Just keep my report</button></div><p class="ismall">Not ready yet? No problem. Your report is in your email whenever you want it.</p>';
+ else if(I.step==='pick'&&av.length)h+='<h3>Choose who can contact you</h3><p class="gb">Pick up to two. Only the businesses you tick get your details.</p>'+av.map(function(p,i){return '<label class="ipick"><input type="checkbox" data-pick="'+i+'"'+(I.sel.indexOf(p.name)>-1?' checked':'')+'><span><b>'+esc(p.name)+'</b>'+(p.area?'<small>'+esc(p.area)+'</small>':'')+(p.about?'<small>'+esc(p.about)+'</small>':'')+'</span></label>'}).join('')+(S.lead&&S.lead.phone?'':'<label class="f" for="i_phone">Your mobile, so they can reach you</label><input class="in" id="i_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="04xx xxx xxx">')+'<p class="err" id="iErr" role="alert"></p><button type="button" class="btn" data-intro="share">Share my details with the businesses I picked</button><p class="ismall">When you tap this, we pass your first name, mobile, email, postcode and check answers to the businesses you ticked, and nobody else. They may call or email you about a quote. To withdraw, reply to our email or tell the business.</p><button type="button" class="link iskip" data-intro="no">No thanks, just my report</button>';
+ else if(I.step==='pick')h+='<h3>We’re still lining up installers near '+esc(pc)+'</h3><p class="gb">We haven’t confirmed a participating business that covers your area yet. Want us to let you know when we have? We’ll tell you who it is and ask you before sharing anything.</p><button type="button" class="btn" data-intro="wait">Yes, let me know</button><button type="button" class="link iskip" data-intro="no">No thanks, just my report</button>';
+ else if(I.step==='shared')h+='<h3>Done. '+esc(I.sel.join(' and '))+' will be in touch.</h3><p class="gb" style="margin:0">They have your answers, so you won’t have to start from scratch. You can say no to them at any time.</p>';
+ else if(I.step==='wait')h+='<h3>Thanks. We’ll be in touch.</h3><p class="gb" style="margin:0">We’ll name the business and ask you first. Nothing has been shared.</p>';
+ return h+'</div>'}
+function introAct(act){var I=S.intro||(S.intro={step:'ask',sel:[]}),av=avail(),y=window.scrollY,go=function(){renderR();window.scrollTo(0,y)};
+ if(act==='show'){I.step='pick';if(av.length)track('installer_options_viewed',{available:av.length,installers:av.map(function(p){return p.name})});else track('installer_none_in_area');return go()}
+ if(act==='share'){var sel=[].filter.call(document.querySelectorAll('#intro [data-pick]'),function(x){return x.checked}).map(function(x){return av[+x.getAttribute('data-pick')].name});
+  var ie=function(m){var e=$('#iErr');if(e)e.textContent=m;height()};
+  if(!sel.length)return ie('Tick at least one business, or choose “No thanks”.');
+  var ph=$('#i_phone');if(ph){var pv=ph.value.trim().replace(/[\s()-]/g,'');if(!/^(?:\+?61|0)4\d{8}$/.test(pv))return ie('Please add your mobile, like 0412 345 678, so they can reach you.');S.lead.phone=pv}
+  sel=sel.slice(0,2);track('installer_selected',{count:sel.length,installers:sel});
+  var prev={sel:I.sel,step:I.step,choice:I.choice,ts:I.ts,text:I.text};
+  I.sel=sel;I.choice='share';I.ts=new Date().toISOString();S.shared=true;PNAMES=sel.join(' and ');
+  I.text='Shared with '+PNAMES+' after the homeowner ticked them by name and tapped “Share my details with the businesses I picked”.';
+  var bt=document.querySelector('[data-intro=share]');if(bt){bt.disabled=true;bt.textContent='Sending…'}
+  send(payload(S.lead,'intro_update')).then(function(ok){if(!ok)throw 0;I.step='shared';track('installer_request',{count:sel.length,installers:sel,lead_id:S.leadId});go()}).catch(function(){I.sel=prev.sel;I.choice=prev.choice;I.ts=prev.ts;I.text=prev.text;S.shared=false;PNAMES='';if(bt){bt.disabled=false;bt.textContent='Share my details with the businesses I picked'}ie('We couldn’t send that just now. Please try again in a moment.')});
+  return}
+ else if(act==='wait'){I.step='wait';I.choice='waitlist';I.ts=new Date().toISOString();track('installer_waitlist')}
+ else if(act==='no'){if(I.choice==='no')return;I.step='no';I.choice='no';track('installer_declined')}
+ else return;
+ if(S.lead)send(payload(S.lead,'intro_update')).catch(function(){});go()}
+document.addEventListener('change',function(e){var t=e.target;if(!t.getAttribute||t.getAttribute('data-pick')==null)return;
+ var on=document.querySelectorAll('#intro [data-pick]:checked');if(on.length>2){t.checked=false;var er=$('#iErr');if(er)er.textContent='You can pick up to two.';height()}});
+
+function extrasHtml(){if(S.extrasSent)return '<div class="extra"><h3>Thanks — your report is updated.</h3><p class="gb" style="margin:0">'+(HOME?(S.shared?esc(PNAMES)+' will have these answers too.':'Saved to your report.'):esc(NAME)+' will have these answers when they call.')+'</p></div>';
  if(S.extrasSkipped)return '';
- return '<div class="extra" id="extra"><h3>Make your report more accurate</h3><p class="gb" style="margin:0;font-size:14px;color:var(--muted)">Optional. Add a quote and we’ll check it against a fair price.</p>'+(S.a.bpri?'':qHtml('priority').replace('<button type="button" class="link skip" data-skip="priority">Skip</button>',''))+qHtml('quotes')+upHtml()+'<div class="ctrl"><button type="button" class="btn" id="exSave">Save to my report</button></div><button type="button" class="link skip" id="exSkip">Skip — I’m done</button></div>'}
+ return '<div class="extra" id="extra"><h3>Make your report more accurate</h3><p class="gb" style="margin:0;font-size:14px;color:var(--muted)">Optional. Add a quote and we’ll check it against a '+(HOME?'typical':'fair')+' price.</p>'+(S.a.bpri?'':qHtml('priority').replace('<button type="button" class="link skip" data-skip="priority">Skip</button>',''))+qHtml('quotes')+upHtml()+'<div class="ctrl"><button type="button" class="btn" id="exSave">Save to my report</button></div><button type="button" class="link skip" id="exSkip">Skip — I’m done</button></div>'}
 function fld(id,label,val,ph,mode){return '<div class="mf"><label for="'+id+'">'+label+'</label><input class="in" id="'+id+'" inputmode="'+(mode||'decimal')+'" placeholder="'+ph+'" value="'+esc(val||'')+'"></div>'}
 function upHtml(){var u=S.up,mb=u.mb||{},mq=u.mq||{};
  var h='<div class="q"><h2>'+(u.bill&&u.bill.dailyKwh?'Got a quote? Let’s check it':'Got your power bill or a quote?')+' <span class="opt-tag">(optional)</span></h2><p class="help">A PDF, a photo or a screenshot all work. We read the numbers from a PDF for you. From a photo, just type 2 or 3 numbers below.</p>'+
@@ -560,7 +619,7 @@ function quoteTable(qs){var L='ABC';return '<div class="qt"><p class="qth">'+(qs
  '<tr><td>Price</td>'+qs.map(function(q){return '<td>'+(q.price?money(q.price):'—')+'</td>'}).join('')+'</tr>'+
  '<tr><td>Per kW</td>'+qs.map(function(q){return '<td>'+(q.kw&&q.price&&!q.batteryKwh?money(q.price/q.kw):'—')+'</td>'}).join('')+'</tr>'+
  (qs.some(function(q){return q.brands})?'<tr><td>Brands</td>'+qs.map(function(q){return '<td>'+esc(q.brands||'—')+'</td>'}).join('')+'</tr>':'')+
- '<tr><td>Fair price?</td>'+qs.map(function(q){return '<td><b>'+esc(quoteVerdict(q)||'Need size and price')+'</b></td>'}).join('')+'</tr></table><p class="mhint" style="margin-top:6px">'+esc(SHORT)+' can go through '+(qs.length>1?'them':'it')+' with you line by line.</p></div>'}
+ '<tr><td>'+(HOME?'In the typical range?':'Fair price?')+'</td>'+qs.map(function(q){return '<td><b>'+esc(quoteVerdict(q)||'Need size and price')+'</b></td>'}).join('')+'</tr></table><p class="mhint" style="margin-top:6px">'+esc(SHORT)+' can go through '+(qs.length>1?'them':'it')+' with you line by line.</p></div>'}
 function upSummary(){var u=S.up,h='';
  if(u.billBusy||u.quoteBusy)h+='<p class="upmsg">Reading your PDF…</p>';
  if(u.billPhoto&&!u.bill)h+='<p class="upmsg">Got your photo. We can’t read photos automatically yet, so type the numbers from it below, or keep it handy for your call with '+esc(SHORT)+'.</p>';
@@ -599,7 +658,8 @@ function applyManual(){var u=S.up,mb=u.mb||{},mq=u.mq||{},d=parseFloat(mb.daily)
  if(k>0||pr>0){var tq={kw:k>0?k:null,price:pr>0?pr:null,batteryKwh:bt>0?bt:null,entry:'typed'};u.quotes=(u.quotes||[]).filter(function(q){return q.entry!=='typed'&&(q.kw||q.price)}).concat([tq]).slice(-3);u.quote=u.quotes[0]}}
 
 function renderR(){var R=calc(),V=verdict(R),h='<span class="eyebrow">Your result</span><h2 class="rh">'+esc(headline(R,V))+'</h2><p class="rsub">'+(S.flow==='savings'?'Likely range '+money(R.lo)+'–'+money(R.hi)+' a year, off your power bill. ':'')+'Here’s what we found for your home'+(/^\d{4}$/.test(S.a.postcode||'')?' in '+esc(S.a.postcode):'')+', based on your answers.</p>';
- if(S.unlocked)h='<div class="thanks" style="margin:0 0 18px">'+(S.welcomeBack?'Welcome back. Your full report is below.':'Thanks, '+esc(S.first)+'. Your full report is on its way to '+esc(S.email)+'. '+esc(NAME)+' will be in touch — '+esc(C.replyTime||'usually within one business day')+'.')+'</div>'+h;
+ if(S.unlocked)h='<div class="thanks" style="margin:0 0 18px">'+(S.welcomeBack?'Welcome back. Your full report is below.':(HOME?'<b>Your solar report is ready!</b> We’ve sent a copy to '+esc(S.email)+'.':'Thanks, '+esc(S.first)+'. Your full report is on its way to '+esc(S.email)+'. ')+(HOME?'':esc(NAME)+' will be in touch — '+esc(C.replyTime||'usually within one business day')+'.'))+'</div>'+h;
+ if(HOME&&S.unlocked&&!S.welcomeBack)h+=introHtml();
  h+=statsHtml(R)+working(R)+checksHtml(R);
  if(S.flow!=='fit')h+='<p class="more">Want the full home check? <button type="button" class="link" id="full" style="margin:0">'+fullLeft()+' more questions →</button></p>';
  if(!S.unlocked)h+=gateHtml(R);
@@ -638,7 +698,7 @@ function link(){var base=C.resultsBaseUrl||location.href.split('#')[0];return ba
 function payload(f,event){var R=calc(),V=verdict(R),a=S.a,p=new URLSearchParams(),rt=route(),F=FLOWS[S.flow];
  function set(k,v){p.set(k,v==null?'':String(v))}
  set('event',event);set('source','solar-quick');set('tool',S.flow);set('tool_name',F.title);set('installer_id',C.id);
- set('first_name',f.first);set('email',f.email);set('phone',f.phone);set('consent_contact','yes');
+ set('first_name',f.first);set('email',f.email);set('phone',f.phone);set('consent_contact',HOME?(S.fuOk?'yes':'no'):'yes');
  set('postcode',a.postcode);set('state',stateOf(a.postcode));
  set('q1_ownership',LABEL('own',a.own));set('q2_people',LABEL('people',a.people));set('q3_postcode',a.postcode);set('q4_monthly_bill',LABEL('bill',a.bill));
  set('q5_home_during_day',LABEL('home',a.home));set('q6_existing_solar',LABEL('solar',a.solar));set('q7_roof_sun',LABEL('roof',a.roof));set('storeys',LABEL('storeys',a.storeys));set('roof_type',LABEL('rooftype',a.rooftype));
@@ -652,16 +712,23 @@ function payload(f,event){var R=calc(),V=verdict(R),a=S.a,p=new URLSearchParams(
  set('battery_size',rt!=='solar'?R.batt+' kWh':'');set('battery_rebate_now',R.reb.now?money(R.reb.now):'');set('battery_rebate_after',R.reb.after?money(R.reb.after):'');
  set('call_tip',callTip(R,V));set('lead_temperature',temp());
  var tags=['solar-quick','tool-'+S.flow,'route-'+rt,'timeframe-'+(a.timing||'unknown'),'fit-'+V.level,'temp-'+temp()];if(a.solar&&a.solar!=='no')tags.push('has-solar');var st=stateOf(a.postcode);if(st)tags.push('state-'+st.toLowerCase());if(event==='lead_update')tags.push('report-extras');if(S.up.bill||S.up.billPhoto)tags.push('bill-shared');if(S.up.quote||S.up.quotePhoto)tags.push('has-quote');if((S.up.quotes||[]).length>1)tags.push('comparing-quotes');if(has(a.changes,'ev'))tags.push('plans-ev');if(has(a.changes,'pool'))tags.push('plans-pool');if(has(a.changes,'gas'))tags.push('plans-gas-to-electric');if(a.bpri==='backup')tags.push('wants-backup');
- if(C.id&&!DEMO)tags.push('installer-'+C.id);set('tags',tags.join(','));
+ if(HOME){var ch=(S.intro||{}).choice;tags.push('homeowner-pilot',ch==='share'?'share-yes':'share-no');if(ch==='waitlist')tags.push('quote-waitlist');if(ch==='no')tags.push('report-only');if(S.aiOk)tags.push('ai-followup-ok');tags.push(S.fuOk?'followup-ok':'no-followup');if(!f.phone)tags.push('no-mobile')}
+ else if(C.id&&!DEMO)tags.push('installer-'+C.id);set('tags',tags.join(','));
  var head=headline(R,V),L=link();set('result_title',head);set('headline_figure',S.flow==='battery'?R.batt+' kWh':money(R.save)+' a year');
  set('results_link',L);set('results_url',L);
  var txt=[head,'Uses about '+Math.round(R.kwh)+' units (kWh) a day','Suggested system: '+R.kw+' kW, saving about '+money(R.lo)+'–'+money(R.hi)+' a year'+(R.payback?', payback about '+R.payback+' years':'')].concat(rt!=='solar'?['Battery: '+R.batt+' kWh'+(R.reb.now?', rebate about '+money(R.reb.now)+(R.reb.before?' before '+R.reb.date:''):'')]:[]).concat(findings(R)).join('\n');
  set('report_text',txt);set('report_summary',txt);set('demo',DEMO?'installer-demo':'');
+ if(HOME){var I=S.intro||{},u=C.utm||{};set('lead_type','homeowner-pilot');set('lead_id',S.leadId||'');set('session_id',C.sessionId||'');set('report_unlocked','yes');
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){set(k,u[k]||'')});set('source',u.utm_source||'direct');set('campaign',u.utm_campaign||'');
+  set('quote_interest',I.choice||'not-answered');set('share_with_installers',I.choice==='share'?'yes':'no');set('selected_installers',I.choice==='share'?PNAMES:'');set('share_installers',I.choice==='share'?PNAMES:'');
+  set('lead_status',I.choice==='share'?'intro-requested':I.choice==='waitlist'?'waitlist':I.choice==='no'?'report-only':'new');
+  set('consent_timestamp',I.ts||S.reportTs||'');set('consent_version',CONSENT_V);set('consent_text',[S.consentText||'',I.text||''].filter(Boolean).join(' | '));set('ai_followup_ok',S.aiOk?'yes':'no');set('followup_ok',S.fuOk?'yes':'no');set('headline_variant',u.hl||'question')}
  return p}
 function send(p){if(!C.webhookUrl)return Promise.resolve(false);return fetch(C.webhookUrl,{method:'POST',mode:'no-cors',body:p,keepalive:true}).then(function(){return true})}
 
 /* ---------- Events ---------- */
 document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+ if(t.dataset.intro){introAct(t.dataset.intro);return}
  if(t.dataset.id){var id=t.dataset.id;S.a[id]=t.dataset.v;save();
   if(S.view==='r'){[].forEach.call(document.querySelectorAll('.opt[data-id="'+id+'"]'),function(b){b.classList.toggle('on',b===t)});return}
   var y=window.scrollY;renderQ();window.scrollTo(0,y);
@@ -687,13 +754,14 @@ document.addEventListener('submit',function(e){if(e.target.id!=='gate')return;e.
  var f={first:g('g_first'),email:g('g_email'),phone:g('g_phone').replace(/[\s()-]/g,''),site:g('g_site')};
  var pc=g('g_pc');if($('#g_pc')){if(!/^\d{4}$/.test(pc))return err('Please enter your 4-digit postcode.');S.a.postcode=pc}
  if(!f.first)return err('Please enter your first name.');
- if(!/^(?:\+?61|0)4\d{8}$/.test(f.phone))return err('Please enter a mobile number, like 0412 345 678.');
+ if((!HOME||f.phone)&&!/^(?:\+?61|0)4\d{8}$/.test(f.phone))return err('Please enter a mobile number, like 0412 345 678'+(HOME?', or leave it blank.':'.'));
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email))return err('Please check your email address.');
- if(!$('#g_ok').checked)return err('Please tick the box so we can send your report.');
- var done=function(){S.unlocked=true;S.first=f.first;S.email=f.email;S.lead=f;forget();renderR();toTop();track('lead',{temperature:temp()})};
+ if(!HOME&&!$('#g_ok').checked)return err('Please tick the box so we can send your report.');
+ if(HOME){var ai=$('#g_ai'),fu=$('#g_fu');S.shared=false;S.aiOk=!!(ai&&ai.checked);S.fuOk=!!(fu&&fu.checked);S.reportTs=new Date().toISOString();S.leadId=S.leadId||('hp-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7));S.consentText=['Report requested by email'].concat([].map.call(document.querySelectorAll('#gate .ck input:checked'),function(x){return x.parentNode.textContent.replace(/\s+/g,' ').trim()})).join(' | ').slice(0,900)}
+ var done=function(){S.unlocked=true;S.first=f.first;S.email=f.email;S.lead=f;forget();renderR();toTop();track('lead',HOME?{temperature:temp(),lead_id:S.leadId}:{temperature:temp()})};
  if(f.site){done();return}
  var b=$('#g_btn');b.disabled=true;b.textContent='Sending…';
- send(payload(f,'lead')).then(done).catch(function(){b.disabled=false;b.textContent='Unlock my full report';err('We couldn’t send that just now. Please try again in a moment.')})});
+ send(payload(f,'lead')).then(done).catch(function(){b.disabled=false;b.textContent=HOME?'Email my full report':'Unlock my full report';err('We couldn’t send that just now. Please try again in a moment.')})});
 
 /* ---------- Start ---------- */
 if(mq&&mq.addEventListener)mq.addEventListener('change',function(e){if(S.view!=='q')return;var sc=screens(),si=lastSi;S.i=0;while(S.i<sc.length-1&&sc[S.i].si<si)S.i++;renderQ()});
@@ -737,7 +805,9 @@ render();
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function qs(name) { var m = location.search.match(new RegExp('[?&]' + name + '=([^&#]*)')); return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; }
   var clientId = qs('c').trim().toLowerCase();
+  var SID = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   var parentPage = qs('p');
+  var UTM = {}; try { var pq = new URL(parentPage).searchParams; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'hl'].forEach(function (k) { var v = pq.get(k); if (v) UTM[k] = v.slice(0, 120); }); } catch (e) {}
   var color = function (v, d) { v = String(v || '').trim(); return /^#[0-9a-f]{3,8}$/i.test(v) ? v : d; };
 
   /* ---- Talk to the installer's page (the frame on their site) ---- */
@@ -763,6 +833,15 @@ render();
     var dp = DP[qs('b')] || DP.green;
     var dn = qs('n').replace(/[^A-Za-z0-9 &'.,\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32) || 'Your Solar Co';
     start({ __demo: true, business_name: dn, short_name: dn, brand_colour: dp[0], accent_colour: dp[1], style: dp[2], phone: '0468 181 555', privacy_url: 'https://solar.socialladder.com.au/privacy-policy' }); return;
+  }
+  /* Homeowner pilot: Social Ladder's own page for SA homeowners. No sheet lookup.
+     PILOT_INSTALLERS: businesses that agreed to take part. Homeowners see these AFTER their report and pick up to 2.
+     Example: { name: 'Example Solar Pty Ltd', area: 'Southern Adelaide', about: 'CEC-accredited · solar and batteries', serves: ['51', '515'] }
+     serves = postcode starts (blank = all of SA). Empty list = homeowners who want quotes join a waitlist instead. */
+  var PILOT_INSTALLERS = [];
+  var HOME_NAME = 'SA Solar Check';  /* homeowner page brand (run by Social Ladder). Change together with the page. */
+  if (clientId === 'homeowner') {
+    start({ __homeowner: true, business_name: HOME_NAME, short_name: HOME_NAME, brand_colour: '#287A52', accent_colour: '#F2A93B', style: 'soft', phone: '0468 181 555', privacy_url: 'https://solar.socialladder.com.au/privacy-policy' }); return;
   }
   var done = false;
   var timer = setTimeout(function () { if (!done) { done = true; off(null); } }, 9000);
@@ -792,23 +871,25 @@ render();
     var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=' + st.fonts + '&display=swap'; document.head.appendChild(fl);
     var base = /^https?:\/\//.test(parentPage) ? parentPage : location.href.split('#')[0];
     var cfg = { id: clientId, demo: !!c.__demo, demoFollowUp: 'Steve from Social Ladder', name: name, shortName: short, brandColor: brand, accent: accent, theme: st.theme, fontHead: st.fontHead, fontBody: st.fontBody,
-      phone: String(c.phone || ''), privacyUrl: String(c.privacy_url || '').trim() || DEFAULT_PRIVACY, webhookUrl: LEAD_HOOK, resultsBaseUrl: base, poweredBy: 'SLS' };
+      homeowner: !!c.__homeowner, partners: c.__homeowner ? PILOT_INSTALLERS : [], sessionId: SID, utm: UTM, phone: String(c.phone || ''), privacyUrl: String(c.privacy_url || '').trim() || DEFAULT_PRIVACY, webhookUrl: LEAD_HOOK, resultsBaseUrl: base, poweredBy: 'SLS' };
+    /* Homeowner page: no rebate dollar figures or deadline countdown until they're confirmed from a current source */
+    if (c.__homeowner) cfg.batteryRebate = {};
     var tpl = document.getElementById('slq-tpl');
     var frame = null, restoreQ = null;
 
     function cards() {
       frame = null;
-      root.innerHTML = '<div class="slw-head"><span class="slw-eb">Free from ' + esc(short) + '</span><h2>See what solar could do for your home</h2><p>Pick a quick check. Answers in a minute or two, no sign-up to start.</p></div><div class="slw-cards">' +
+      root.innerHTML = (c.__homeowner ? '<p class="slw-lead">Pick one. Your result shows on screen before we ask for anything.</p>' : '<div class="slw-head"><span class="slw-eb">Free from ' + esc(short) + '</span><h2>See what solar could do for your home</h2><p>Pick a quick check. Answers in a minute or two, no sign-up to start.</p></div>') + '<div class="slw-cards">' +
         TOOLS.map(function (t, i) { return '<button type="button" class="slw-card" data-i="' + i + '"><span class="slw-prev"><span class="slw-tag">' + ICO[t.key] + t.tag + '</span><span class="slw-num">0' + (i + 1) + '</span><span class="slw-mini">' + t.mini + '</span></span><span class="slw-body"><h3>' + t.title + '</h3><p class="slw-for">' + t.who + '</p><p class="slw-desc">' + t.desc + '</p><span class="slw-meta"><span>⏱ ' + t.time + '</span><span>✓ Free result, no sign-up to start</span></span></span><span class="slw-go">' + t.cta + ' →</span></button>'; }).join('') +
-        '</div><p class="slw-by">SLS</p>';
-      [].forEach.call(root.querySelectorAll('.slw-card'), function (b) { b.addEventListener('click', function () { var ti = +b.getAttribute('data-i'); open(ti); toParents({ type: 'slw-scroll', top: 0 }); toParents({ type: 'slw-event', name: 'start', tool: TOOLS[ti].key, c: clientId }); }); });
+        '</div>' + (c.__homeowner ? '' : '<p class="slw-by">SLS</p>') + '';
+      [].forEach.call(root.querySelectorAll('.slw-card'), function (b) { b.addEventListener('click', function () { var ti = +b.getAttribute('data-i'); open(ti); toParents({ type: 'slw-scroll', top: 0 }); toParents({ type: 'slw-event', name: 'start', tool: TOOLS[ti].key, c: clientId, session_id: SID }); }); });
       sendHeight();
     }
     function open(i) {
       var t = TOOLS[i], o = {}; for (var k in cfg) o[k] = cfg[k]; o.flow = t.key;
       var pre = '<script>window.SLF_OVERRIDE=' + JSON.stringify(o) + ';window.SLF_EMBED=true;' + (restoreQ ? 'window.SLQ_RESTORE=' + JSON.stringify(restoreQ) + ';' : '') + '<\/script>';
       restoreQ = null;
-      root.innerHTML = '<div class="slw-top"><button type="button" class="slw-back">← All checks</button><span class="slw-title">' + esc(t.title) + '</span></div><iframe class="slw-frame" title="' + esc(t.title) + '"></iframe><p class="slw-by">SLS</p>';
+      root.innerHTML = '<div class="slw-top"><button type="button" class="slw-back">← All checks</button><span class="slw-title">' + esc(t.title) + '</span></div><iframe class="slw-frame" title="' + esc(t.title) + '"></iframe>' + (c.__homeowner ? '' : '<p class="slw-by">SLS</p>');
       root.querySelector('.slw-back').addEventListener('click', cards);
       frame = root.querySelector('.slw-frame');
       frame.srcdoc = '<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(t.title) + '</title>' +
@@ -820,7 +901,7 @@ render();
       var d = e.data;
       if (d.type === 'slq-height' && d.h) { frame.style.height = Math.max(300, Number(d.h)) + 'px'; sendHeight(); }
       if (d.type === 'slq-scroll') toParents({ type: 'slw-scroll', top: frame.offsetTop });
-      if (d.type === 'solar-fit-event') toParents({ type: 'slw-event', name: d.name, tool: d.tool, c: clientId });
+      if (d.type === 'solar-fit-event') { var ev = { type: 'slw-event', c: clientId, session_id: SID }; for (var k in d) if (k !== 'type' && k !== 'installer') ev[k] = d[k]; toParents(ev); }
     });
     /* Report-email links: <their page>#try=savings&q=... reopens that check with the answers */
     var m = location.hash.match(/^#try=(fit|savings|battery)(?:&r=[^&]*)?(?:&q=([^&]+))?/);
